@@ -1,0 +1,1386 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>شُبّاكُ المَطر والغَزَل — لِـ ريم | إعداد قيس الجازي</title>
+
+    <!-- خطوط عربية أدبية وشاعرية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- مكتبة Tone.js لتوليد صوت المطر الحي وألحان القيثارة والبيانو الهادئ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serifAr: ['"Amiri"', 'serif'],
+                        calligraphy: ['"Aref Ruqaa"', 'serif'],
+                        sansAr: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+                    },
+                    colors: {
+                        nightDeep: '#060912',
+                        nightSoft: '#0E1424',
+                        goldLeaf: '#DFBE7E',
+                        goldGlow: '#F8E7C0',
+                        amberLantern: '#C78246',
+                        roseMist: '#D28B8E',
+                        ivory: '#F0EAE0',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تثبيت الشاشة كمشهدٍ سينمائي كامل بلا تمرير جانبي أو عشوائي */
+        html, body {
+            height: 100%;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #060912;
+            color: #F0EAE0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* تنفّس دافئ للضوء */
+        @keyframes softBreath {
+            0%, 100% { opacity: 0.45; transform: scale(0.96); }
+            50% { opacity: 0.95; transform: scale(1.06); }
+        }
+        .soft-breath {
+            animation: softBreath 4.5s ease-in-out infinite;
+        }
+
+        /* وميض خفيف لنجوم السماء الليلية (مُسرّع بالـ GPU) */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; }
+            50% { opacity: 0.95; }
+        }
+        .sky-star {
+            animation: twinkle 3.8s ease-in-out infinite;
+            will-change: opacity;
+        }
+
+        /* تقريب سينمائي لطيف للسماء الليلية لحظة انفتاح الشُّبّاك */
+        .sky-depth {
+            transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .is-window-open .sky-depth {
+            transform: scale(1.06);
+        }
+
+        /* نسمة ضوء قمرية تمرّ بسلاسة لحظة فتح الشُّبّاك */
+        @keyframes breezeSweep {
+            0% { opacity: 0; transform: scale(0.92); }
+            35% { opacity: 0.55; }
+            100% { opacity: 0; transform: scale(1.12); }
+        }
+        .breeze-active {
+            animation: breezeSweep 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* حركة ضِلفتَي الشُّبّاك الخشبي النحاسي ثلاثية الأبعاد (مُسرّعة بالـ GPU وخفيفة جداً) */
+        .window-perspective {
+            perspective: 1350px;
+            perspective-origin: 50% 50%;
+        }
+        .sash-left,
+        .sash-right {
+            will-change: transform;
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            transition: transform 1.55s cubic-bezier(0.22, 0.92, 0.32, 1), opacity 1.4s ease;
+        }
+        .sash-left {
+            transform-origin: left center;
+            transform: rotateY(0deg);
+        }
+        .sash-right {
+            transform-origin: right center;
+            transform: rotateY(0deg);
+        }
+
+        /* مرحلة تحريك المقابض النحاسية قبل انفتاح الشُّبّاك مباشرة */
+        .sash-latch-left,
+        .sash-latch-right {
+            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform;
+        }
+        .is-unlatching .sash-latch-left,
+        .is-window-open .sash-latch-left {
+            transform: rotate(-38deg);
+        }
+        .is-unlatching .sash-latch-right,
+        .is-window-open .sash-latch-right {
+            transform: rotate(38deg);
+        }
+
+        /* انفتاح الضِّلفتين للخارج نحو المَطر مع بقاء أثر الإطار على الحافتين لإحساس واقعي */
+        .is-window-open .sash-left {
+            transform: rotateY(98deg);
+            opacity: 0.32;
+        }
+        .is-window-open .sash-right {
+            transform: rotateY(-98deg);
+            opacity: 0.32;
+        }
+
+        /* لمعة زجاج خفيفة تتحرّك مع الضِّلفة أثناء الفتح */
+        .sash-glass-sheen {
+            background: linear-gradient(125deg, rgba(248, 231, 192, 0.08) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 60%);
+        }
+
+        /* بريق قطرات الغَزَل المضيئة (خفيف بدون blur ثقيل للحفاظ على 60 إطار/ثانية) */
+        .ghazal-drop {
+            will-change: transform, opacity;
+            background: linear-gradient(145deg, rgba(18, 27, 46, 0.92), rgba(9, 13, 24, 0.95));
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(223, 190, 126, 0.22);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .ghazal-drop:hover, .ghazal-drop:active {
+            border-color: rgba(248, 231, 192, 0.95);
+            box-shadow: 0 0 22px rgba(248, 231, 192, 0.45);
+        }
+
+        /* شريط تمرير ناعم داخل نافذة مُفكّرة القطرات */
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(223, 190, 126, 0.35);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+
+<body class="font-sansAr antialiased selection:bg-goldLeaf/30 selection:text-goldGlow">
+
+    <!-- ===================================================================== -->
+    <!-- ١. شاشة الستار الافتتاحي الرومانسي (إهداء قيس الجازي إلى ريم)        -->
+    <!-- ===================================================================== -->
+    <div id="intro-veil" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-nightDeep px-6 text-center transition-all duration-1000">
+        <!-- توهّج دافئ خلف العنوان -->
+        <div class="pointer-events-none absolute w-72 h-72 rounded-full" style="background: radial-gradient(circle, rgba(199,130,70,0.18) 0%, transparent 70%);"></div>
+
+        <!-- إطار فني رفيع كغلاف قصيدة -->
+        <div class="relative z-10 w-full max-w-md rounded-3xl border border-goldLeaf/25 bg-nightSoft/80 backdrop-blur-md px-7 py-10 sm:px-10 sm:py-12 shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
+            <!-- زخرفة الزوايا الأربع -->
+            <span class="absolute top-3 right-3 w-4 h-4 border-t border-r border-goldLeaf/50 rounded-tr-md"></span>
+            <span class="absolute top-3 left-3 w-4 h-4 border-t border-l border-goldLeaf/50 rounded-tl-md"></span>
+            <span class="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-goldLeaf/50 rounded-br-md"></span>
+            <span class="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-goldLeaf/50 rounded-bl-md"></span>
+
+            <span class="inline-block text-[11px] tracking-[0.22em] text-goldLeaf/80 mb-5 font-light">
+                شُبّاكٌ لَيليٌّ صُنِعَ لَكِ وَحدَكِ
+            </span>
+
+            <h1 class="font-calligraphy text-5xl sm:text-6xl text-goldGlow mb-5 leading-tight drop-shadow-[0_0_25px_rgba(223,190,126,0.3)]">
+                لِـ حَبيبتي ريم
+            </h1>
+
+            <p class="font-serifAr text-lg sm:text-xl text-ivory/85 leading-loose mb-4">
+                خلفَ هذا الشُّبّاكِ المُغطّى بالضّباب،<br>
+                خبّأتُ لكِ غَزَلاً وسماءً تُمطرُ حُبّاً باسمكِ..
+            </p>
+
+            <p class="font-calligraphy text-xl sm:text-2xl text-goldLeaf mb-9">
+                إعداد قيس الجازي.. حبيبكِ
+            </p>
+
+            <!-- زر الدخول المضيء -->
+            <div class="flex flex-col items-center">
+                <button id="enter-btn" type="button"
+                    class="group relative w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-goldLeaf/45 bg-gradient-to-b from-goldLeaf/15 to-nightDeep/90 flex flex-col items-center justify-center gap-1 shadow-[0_0_40px_rgba(223,190,126,0.18)] hover:border-goldGlow hover:scale-105 active:scale-95 transition-all duration-500 cursor-pointer">
+                    <span class="absolute -inset-2 rounded-full border border-goldLeaf/20 animate-ping" style="animation-duration: 3.2s;"></span>
+                    <span class="font-calligraphy text-3xl sm:text-4xl text-goldGlow group-hover:scale-110 transition-transform">ر</span>
+                    <span class="text-[11px] text-goldLeaf tracking-wide">اقتربي من الشُّبّاك</span>
+                </button>
+                <span class="mt-6 text-[11px] text-ivory/45">
+                    يُفضّل رفعُ الصوت لتسمعي هَمسَ المَطر والموسيقى
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ٢. الشريط العلوي الشفّاف (اسم التجربة + إعداد قيس الجازي + الصوت)     -->
+    <!-- ===================================================================== -->
+    <header id="top-bar" class="fixed top-0 inset-x-0 z-40 px-3.5 sm:px-7 py-3.5 flex items-center justify-between pointer-events-none opacity-0 transition-opacity duration-1000">
+        <div class="pointer-events-auto flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-nightDeep/75 backdrop-blur-md border border-goldLeaf/25 shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-goldLeaf soft-breath"></span>
+            <span class="font-calligraphy text-base sm:text-lg text-goldGlow leading-none">لِـ ريم</span>
+            <span class="text-ivory/25 text-xs">•</span>
+            <span class="text-[11px] sm:text-xs text-goldLeaf/90 font-serifAr">إعداد قيس الجازي.. حبيبكِ</span>
+        </div>
+
+        <button id="audio-toggle-btn" type="button" aria-label="تشغيل أو كتم الصوت"
+            class="pointer-events-auto flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-nightDeep/75 backdrop-blur-md border border-goldLeaf/25 text-xs text-ivory/85 hover:border-goldLeaf/70 transition-colors cursor-pointer">
+            <span id="audio-dot" class="w-2 h-2 rounded-full bg-goldLeaf"></span>
+            <span id="audio-text" class="hidden sm:inline">صوتُ المَطر يعمل</span>
+            <span class="sm:hidden">الصوت</span>
+        </button>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ٣. المَسرح الرئيسي الوحيد: الضّباب ← الغَزَل ← فتح الشُّبّاك ← مَطرُ الغَزَل -->
+    <!-- ===================================================================== -->
+    <main id="window-scene" class="relative w-full h-full overflow-hidden window-perspective bg-gradient-to-b from-[#040710] via-[#091020] to-[#0B1222]">
+
+        <!-- =============================================================== -->
+        <!-- الطبقة ٠: السماء الليلية، الهلال، النجوم، وأضواء قناديل خفيفة   -->
+        <!-- =============================================================== -->
+        <div class="sky-depth pointer-events-none absolute inset-0 overflow-hidden">
+            <!-- توهّجات ليلية دافئة مرسومة بتدرّج خفيف (بدون filter blur ثقيل) -->
+            <div class="absolute inset-0" style="background:
+                radial-gradient(circle at 84% 22%, rgba(199, 130, 70, 0.20) 0%, rgba(199, 130, 70, 0) 38%),
+                radial-gradient(circle at 18% 76%, rgba(223, 190, 126, 0.14) 0%, rgba(223, 190, 126, 0) 42%),
+                radial-gradient(circle at 46% 48%, rgba(210, 139, 142, 0.12) 0%, rgba(210, 139, 142, 0) 36%);">
+            </div>
+
+            <!-- الهلال ونجوم الليل (تزداد إشراقاً وسحراً فور فتح الشُّبّاك) -->
+            <div id="sky-celestials" class="opacity-20 transition-opacity duration-1500">
+                <!-- هلال ذهبي متوهّج -->
+                <svg viewBox="0 0 90 90" class="absolute top-16 left-6 sm:left-14 w-14 h-14 sm:w-20 sm:h-20 text-goldGlow/85 drop-shadow-[0_0_24px_rgba(248,231,192,0.55)]">
+                    <path fill="currentColor" d="M52 12C33.5 14.5 21 30 22.8 48.2C24.6 66.2 40 78.5 58.2 76.7C64.5 76.1 70.2 73.7 74.8 70C67.3 71.5 59.1 69.6 53.1 64C43.7 55.3 43 40.6 51.6 31.2C55 27.4 59.5 24.9 64.3 23.7C60.2 16.4 56.3 11.4 52 12Z"/>
+                </svg>
+
+                <!-- نجوم متلألئة موزعة في السماء -->
+                <span class="sky-star absolute top-[14%] right-[24%] w-1.5 h-1.5 rounded-full bg-goldGlow"></span>
+                <span class="sky-star absolute top-[22%] right-[48%] w-1 h-1 rounded-full bg-ivory" style="animation-delay: 0.9s;"></span>
+                <span class="sky-star absolute top-[12%] left-[42%] w-1.5 h-1.5 rounded-full bg-goldLeaf" style="animation-delay: 1.8s;"></span>
+                <span class="sky-star absolute top-[29%] right-[16%] w-1 h-1 rounded-full bg-goldGlow" style="animation-delay: 0.4s;"></span>
+                <span class="sky-star absolute top-[25%] left-[28%] w-1 h-1 rounded-full bg-roseMist" style="animation-delay: 2.3s;"></span>
+                <span class="sky-star absolute top-[35%] right-[36%] w-1 h-1 rounded-full bg-ivory/80" style="animation-delay: 1.3s;"></span>
+                <span class="sky-star absolute top-[18%] right-[70%] w-1.5 h-1.5 rounded-full bg-goldGlow/80" style="animation-delay: 2.8s;"></span>
+            </div>
+
+            <!-- شرفة سفلية ظليلة تعطي عمقاً حقيقياً للنظر من الشُّبّاك -->
+            <div class="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-nightDeep via-nightDeep/70 to-transparent"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- الطبقة ١أ: الغَزَل المكتوب خلف الضّباب (ينكشف أثناء مسح البخار)  -->
+        <!-- =============================================================== -->
+        <div id="fog-ghazal-reveal" class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6 sm:px-10 transition-all duration-1000">
+            <div class="max-w-xl text-center">
+                <span id="fog-poem-badge" class="inline-block text-xs tracking-widest text-goldLeaf/90 mb-3">
+                    غَزَلٌ مَكتوبٌ خلفَ الضّباب • ١ من ٣
+                </span>
+                <h2 id="fog-poem-title" class="font-calligraphy text-4xl sm:text-6xl text-goldGlow mb-5 leading-snug drop-shadow-[0_0_28px_rgba(223,190,126,0.45)]">
+                    يا سِرَّ الهَوى يا ريم..
+                </h2>
+                <p id="fog-poem-body" class="font-serifAr text-xl sm:text-2xl text-ivory/95 leading-loose drop-shadow-[0_2px_18px_rgba(0,0,0,0.95)]">
+                    لو رأى البدرُ مَلامحكِ لاستحى أن يكتمل، ولو لامسَ المطرُ كفّيكِ لصارَ عطراً.. كلّما مسحتُ الضّبابَ عن أيّامي، لم أجد في هذا الكونِ أجملَ من عينيكِ.
+                </p>
+                <div class="mt-6 flex items-center justify-center gap-3">
+                    <span class="h-px w-10 bg-gradient-to-l from-goldLeaf/70 to-transparent"></span>
+                    <p class="font-calligraphy text-xl sm:text-2xl text-goldLeaf drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+                        إعداد قيس الجازي.. حبيبكِ
+                    </p>
+                    <span class="h-px w-10 bg-gradient-to-r from-goldLeaf/70 to-transparent"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- الطبقة ١ب: بطاقة قَصيدة قَطرة المَطر (تظهر فور انفتاح الشُّبّاك) -->
+        <!-- =============================================================== -->
+        <div id="rain-verse-panel" class="pointer-events-none opacity-0 -translate-y-3 scale-95 transition-all duration-1000 absolute z-20 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 top-16 sm:top-20 w-auto sm:w-full sm:max-w-lg text-center">
+            <div class="rounded-3xl bg-nightDeep/75 backdrop-blur-md border border-goldLeaf/35 px-5 py-4 sm:px-7 sm:py-5 shadow-[0_14px_45px_rgba(0,0,0,0.65)]">
+                <div class="flex items-center justify-center gap-2 text-[11px] tracking-wider text-goldLeaf/85 mb-1.5">
+                    <span>✦ انفتحَ الشُّبّاكُ لِمَطرِ الغَزَل</span>
+                    <span class="text-ivory/30">•</span>
+                    <span id="caught-badge-text">المسي القطرات النازلة</span>
+                </div>
+                <h3 id="rain-verse-title" class="font-calligraphy text-2xl sm:text-4xl text-goldGlow mb-2 leading-snug transition-opacity duration-300">
+                    كُلُّ قَطرةِ مَطرٍ تَتغزّلُ بكِ
+                </h3>
+                <p id="rain-verse-body" class="font-serifAr text-base sm:text-xl text-ivory/95 leading-relaxed transition-opacity duration-300">
+                    انظري إلى المَطرِ النازلِ الآن يا ريم.. كُلُّ قطرةٍ تحملُ بيتاً من الغَزَل، المسي أيَّ قطرةٍ لتتفتّحَ قصيدتُها في قلبكِ.
+                </p>
+                <p class="mt-2.5 text-[11px] font-serifAr text-goldLeaf/80">
+                    إعداد قيس الجازي.. حبيبكِ
+                </p>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- الطبقة ٢: كانفاس الضّباب والبخار القابل للمسح بالإصبع            -->
+        <!-- =============================================================== -->
+        <canvas id="fog-canvas" class="absolute inset-0 z-20 w-full h-full touch-none cursor-grab active:cursor-grabbing transition-opacity duration-700"></canvas>
+
+        <!-- وميض نسمة المَطر القمرية لحظة فتح الشُّبّاك -->
+        <div id="window-breeze" class="pointer-events-none opacity-0 absolute inset-0 z-20" style="background: radial-gradient(circle at 50% 45%, rgba(248, 231, 192, 0.22) 0%, rgba(180, 210, 255, 0.08) 45%, transparent 75%);"></div>
+
+        <!-- =============================================================== -->
+        <!-- الطبقة ٢ب: ضِلفتا الشُّبّاك بتفاصيل خشبية ونحاسية وحركة واقعية  -->
+        <!-- =============================================================== -->
+        <!-- إطار الشُّبّاك الخارجي الثابت -->
+        <div class="pointer-events-none absolute inset-0 z-25 border-[6px] sm:border-[10px] border-[#0C101B] shadow-[inset_0_0_24px_rgba(0,0,0,0.75)]"></div>
+
+        <!-- dir="ltr" يضمن ثبات الضلفة اليسرى على اليسار واليمنى على اليمين بدقّة -->
+        <div id="window-sashes" dir="ltr" class="pointer-events-none absolute inset-0 z-25 flex">
+            <!-- الضلفة اليسرى (تُفتح حول المفصلة اليسرى) -->
+            <div class="sash-left relative w-1/2 h-full border-r-[3px] border-[#1A2030] bg-gradient-to-l from-[#12192A]/45 via-[#0B101D]/15 to-[#060912]/55 shadow-[inset_-12px_0_28px_rgba(0,0,0,0.55)]">
+                <!-- حافة نحاسية وسطى -->
+                <div class="absolute inset-y-0 right-0 w-px bg-goldLeaf/45"></div>
+                <!-- لمعة الزجاج وتقسيمات الخشب الداخلية -->
+                <div class="sash-glass-sheen absolute inset-3 sm:inset-5 border-2 border-[#1B2233] ring-1 ring-goldLeaf/25 rounded-sm">
+                    <div class="absolute top-1/3 inset-x-0 h-[2px] bg-[#1A2132] border-b border-goldLeaf/20"></div>
+                    <div class="absolute top-2/3 inset-x-0 h-[2px] bg-[#1A2132] border-b border-goldLeaf/20"></div>
+                </div>
+                <!-- مقبض نحاسي متحرّك للشباك (الضلفة اليسرى) -->
+                <div class="absolute top-1/2 right-2.5 sm:right-4 -translate-y-1/2 flex flex-col items-center">
+                    <span class="w-3 h-3 rounded-full bg-goldLeaf/85 border border-nightDeep shadow-[0_0_10px_rgba(223,190,126,0.75)]"></span>
+                    <div class="sash-latch-left origin-top -mt-1 w-2 h-11 rounded-full bg-gradient-to-b from-goldGlow via-goldLeaf to-amberLantern shadow-[0_0_12px_rgba(223,190,126,0.55)]"></div>
+                </div>
+            </div>
+
+            <!-- الضلفة اليمنى (تُفتح حول المفصلة اليمنى) -->
+            <div class="sash-right relative w-1/2 h-full border-l-[3px] border-[#1A2030] bg-gradient-to-r from-[#12192A]/45 via-[#0B101D]/15 to-[#060912]/55 shadow-[inset_12px_0_28px_rgba(0,0,0,0.55)]">
+                <!-- حافة نحاسية وسطى -->
+                <div class="absolute inset-y-0 left-0 w-px bg-goldLeaf/45"></div>
+                <!-- لمعة الزجاج وتقسيمات الخشب الداخلية -->
+                <div class="sash-glass-sheen absolute inset-3 sm:inset-5 border-2 border-[#1B2233] ring-1 ring-goldLeaf/25 rounded-sm">
+                    <div class="absolute top-1/3 inset-x-0 h-[2px] bg-[#1A2132] border-b border-goldLeaf/20"></div>
+                    <div class="absolute top-2/3 inset-x-0 h-[2px] bg-[#1A2132] border-b border-goldLeaf/20"></div>
+                </div>
+                <!-- مقبض نحاسي متحرّك للشباك (الضلفة اليمنى) -->
+                <div class="absolute top-1/2 left-2.5 sm:left-4 -translate-y-1/2 flex flex-col items-center">
+                    <span class="w-3 h-3 rounded-full bg-goldLeaf/85 border border-nightDeep shadow-[0_0_10px_rgba(223,190,126,0.75)]"></span>
+                    <div class="sash-latch-right origin-top -mt-1 w-2 h-11 rounded-full bg-gradient-to-b from-goldGlow via-goldLeaf to-amberLantern shadow-[0_0_12px_rgba(223,190,126,0.55)]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- الطبقة ٣: كانفاس قطرات الندى المنزلقة + خيوط المَطر + موجات الضوء -->
+        <!-- =============================================================== -->
+        <canvas id="rain-canvas" class="pointer-events-none absolute inset-0 z-30 w-full h-full"></canvas>
+
+        <!-- =============================================================== -->
+        <!-- الطبقة ٣ب: قطرات الغَزَل المضيئة التفاعلية التي تهطل بعد الفتح  -->
+        <!-- =============================================================== -->
+        <div id="ghazal-drops-layer" class="pointer-events-none absolute inset-0 z-35 overflow-hidden"></div>
+
+        <!-- =============================================================== -->
+        <!-- مؤشّر مسح الضّباب اللطيف في أعلى الشُّبّاك                       -->
+        <!-- =============================================================== -->
+        <div id="fog-progress-pill" class="pointer-events-none opacity-0 transition-opacity duration-700 absolute z-40 top-16 sm:top-20 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
+            <div class="px-5 py-2 rounded-full bg-nightDeep/80 backdrop-blur-md border border-goldLeaf/35 text-xs sm:text-sm text-goldGlow whitespace-nowrap shadow-xl">
+                <span id="fog-progress-text">✦ امسحي الضّباب بإصبعكِ ليظهرَ الغَزَل ويُفتح الشُّبّاك</span>
+            </div>
+            <!-- شريط رقيق جداً يُظهر اقتراب انفتاح الشُّبّاك -->
+            <div class="w-40 h-1 rounded-full bg-ivory/10 overflow-hidden">
+                <div id="fog-progress-bar" class="h-full w-0 bg-gradient-to-l from-goldGlow to-goldLeaf transition-all duration-200"></div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- شريط التحكم السفلي المخصّص لفكرة الشُّبّاك ومَطر الغَزَل فقط     -->
+        <!-- =============================================================== -->
+        <div id="bottom-controls" class="fixed bottom-5 inset-x-0 z-40 px-4 flex justify-center pointer-events-none opacity-0 transition-opacity duration-1000">
+            <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-2 p-2 rounded-full bg-nightSoft/85 backdrop-blur-md border border-goldLeaf/25 shadow-[0_14px_45px_rgba(0,0,0,0.7)]">
+                <!-- أزرار وضع الضّباب (قبل فتح الشباك) -->
+                <button id="refog-btn" type="button"
+                    class="px-3.5 sm:px-4 py-2 rounded-full border border-goldLeaf/25 bg-nightDeep/60 text-xs text-ivory/90 hover:border-goldLeaf active:scale-95 transition-all cursor-pointer">
+                    ☁ نَفخةُ ضَباب
+                </button>
+                <button id="next-fog-poem-btn" type="button"
+                    class="px-3.5 sm:px-4 py-2 rounded-full border border-goldLeaf/35 bg-goldLeaf/15 text-xs text-goldGlow hover:bg-goldLeaf/25 active:scale-95 transition-all cursor-pointer">
+                    ✦ غَزَلٌ آخَر (<span id="fog-poem-counter">١/٣</span>)
+                </button>
+
+                <!-- أزرار وضع الشُّبّاك المفتوح ومطر الغزل (تظهر عند الفتح) -->
+                <button id="rain-burst-btn" type="button"
+                    class="hidden px-3.5 sm:px-4 py-2 rounded-full border border-goldLeaf/40 bg-goldLeaf/20 text-xs text-goldGlow hover:bg-goldLeaf/30 active:scale-95 transition-all cursor-pointer">
+                    ✦ زَخّة غَزَل
+                </button>
+                <button id="open-diary-btn" type="button"
+                    class="hidden px-3.5 sm:px-4 py-2 rounded-full border border-goldLeaf/30 bg-nightDeep/70 text-xs text-ivory/90 hover:border-goldLeaf active:scale-95 transition-all cursor-pointer">
+                    💧 قَطراتي (<span id="diary-count-label">٠</span>)
+                </button>
+
+                <!-- الزر الرئيسي لفتح أو إغلاق الشُّبّاك -->
+                <button id="window-toggle-btn" type="button"
+                    class="px-4 sm:px-5 py-2 rounded-full bg-goldLeaf text-nightDeep font-medium text-xs shadow-lg hover:bg-goldGlow active:scale-95 transition-all cursor-pointer">
+                    ✦ افتحي الشُّبّاك للمَطر
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ٤. مُفكّرة القَطرات (تجمع كل غَزَل المَطر الذي لمسته ريم + رسالة قيس) -->
+    <!-- ===================================================================== -->
+    <div id="diary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-nightDeep/80 backdrop-blur-md p-4 sm:p-6">
+        <div id="diary-sheet" class="relative w-full max-w-lg max-h-[85vh] flex flex-col rounded-3xl bg-nightSoft/95 border border-goldLeaf/35 shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300">
+            <!-- ترويسة المفكرة -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-goldLeaf/20">
+                <div>
+                    <span class="text-[11px] text-goldLeaf/80 block">قَارورةُ المَطر • ما التقطتهِ يَداكِ</span>
+                    <h3 class="font-calligraphy text-2xl sm:text-3xl text-goldGlow">غَزَلُ المَطر لِـ ريم</h3>
+                </div>
+                <button id="close-diary-btn" type="button" aria-label="إغلاق"
+                    class="w-9 h-9 rounded-full border border-goldLeaf/30 text-sm text-ivory/80 hover:bg-goldLeaf/15 transition-colors cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- قائمة القطرات الملتقطة -->
+            <div id="diary-list" class="flex-1 overflow-y-auto custom-scroll p-5 sm:p-6 space-y-4">
+                <!-- تُملأ تلقائياً بالقطرات التي لمستها ريم -->
+            </div>
+
+            <!-- التوقيع الختامي في أسفل المفكرة -->
+            <div class="px-6 py-4 border-t border-goldLeaf/20 bg-nightDeep/60 text-center">
+                <p class="font-serifAr text-sm text-ivory/75 mb-1">
+                    «ما دامَ في السّماءِ مَطر، سأبقى أكتُبُ لكِ الغَزَلَ وحدَكِ يا ريم»
+                </p>
+                <p class="font-calligraphy text-xl text-goldLeaf">
+                    إعداد قيس الجازي.. حبيبكِ
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ٥. إشعار ناعم بديل عن alert()                                         -->
+    <!-- ===================================================================== -->
+    <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-500">
+        <div class="px-5 py-2 rounded-full bg-goldLeaf text-nightDeep text-xs font-medium shadow-2xl whitespace-nowrap">
+            <span id="toast-msg">✦</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ٦. المنطق البرمجي الكامل: الضّباب، فتح الشُّبّاك، مَطر الغَزَل، والصوت  -->
+    <!-- ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* -----------------------------------------------------------------
+               ١. النصوص الغَزلية والشاعرية الخاصة بـ ريم (إعداد قيس الجازي)
+               ----------------------------------------------------------------- */
+            const FOG_POEMS = [
+                {
+                    badge: 'غَزَلٌ مَكتوبٌ خلفَ الضّباب • ١ من ٣',
+                    title: 'يا سِرَّ الهَوى يا ريم..',
+                    body: 'لو رأى البدرُ مَلامحكِ لاستحى أن يكتمل، ولو لامسَ المطرُ كفّيكِ لصارَ عطراً.. كلّما مسحتُ الضّبابَ عن أيّامي، لم أجد في هذا الكونِ أجملَ من عينيكِ.'
+                },
+                {
+                    badge: 'غَزَلٌ مَكتوبٌ خلفَ الضّباب • ٢ من ٣',
+                    title: 'عيناكِ قَصيدةٌ لا تَنتهي',
+                    body: 'أُحبّكِ يا ريم حبّاً يغارُ منه الشِّعرُ ويعجزُ عنه الكلام؛ في صوتكِ دفءُ المدائن، وفي ضحكتكِ يَستريحُ قلبي من تعبِ الدّنيا كلّها.'
+                },
+                {
+                    badge: 'غَزَلٌ مَكتوبٌ خلفَ الضّباب • ٣ من ٣',
+                    title: 'أنتِ الغَزَلُ كلُّه',
+                    body: 'يا ريمُ.. ما مرّ اسمُكِ على بالي إلّا وأزهرَ في صدري ربيعٌ كامل؛ أنتِ التي إن حضرتِ غابَ العالَم، وإن ابتسمتِ تاهَ النّبضُ في حُسنكِ.'
+                }
+            ];
+
+            // ١٨ قطرة مطر مشبعة بالغزل والكلام الشاعري لريم
+            const RAIN_GHAZAL_VERSES = [
+                {
+                    id: 1,
+                    short: 'عيناكِ مَوطنُ القَمر',
+                    title: 'في عَينيكِ يَضيعُ الكلام',
+                    verse: 'في عينيكِ يا ريم سَماءٌ كاملةٌ من الدّفء؛ كلّما تَأمّلتُهما نسيتُ كيف أعودُ إلى الأرض، وكأنّ القَمرَ استعارَ ضوءَه من نظرتكِ.'
+                },
+                {
+                    id: 2,
+                    short: 'ضِحكتُكِ مَطرُ الرّوح',
+                    title: 'ضِحكتُكِ أَجملُ الأعياد',
+                    verse: 'حين تضحكين يا ريم، تبتسمُ الشوارعُ المُمطرة، وتزهرُ الأرصفةُ الباردة، ويَغفو القلقُ في صدري إلى الأبد.'
+                },
+                {
+                    id: 3,
+                    short: 'اسمُكِ أرقُّ قَصيدة',
+                    title: 'ثلاثةُ حروفٍ تَختصرُ الدّنيا',
+                    verse: '«ر.. ي.. م» — ثلاثةُ حروفٍ فقط، لكنّها تَختصرُ كلّ الغَزَل الذي كُتبَ في التاريخ وما لم يُكتَب بَعد.'
+                },
+                {
+                    id: 4,
+                    short: 'أُحبّكِ فوقَ ما يَكفي',
+                    title: 'حُبٌّ لا يَشبهُه سِواه',
+                    verse: 'أُحبّكِ يا ريم ليسَ لأنّكِ الأجمل فحسب، بل لأنّ قلبي حين عَرفكِ أدركَ أنّ كلّ ما قبلكِ كانَ مجرّدَ انتظارٍ لكِ.'
+                },
+                {
+                    id: 5,
+                    short: 'كفّاكِ دِفءُ الشّتاء',
+                    title: 'يَداكِ وَطني الدافئ',
+                    verse: 'لو كان لي أن أختارَ وطناً أعيشُ فيه، لاخترتُ كفّيكِ يا ريم؛ فهما أدفأُ من كلّ المواسم وأحنُّ من هذا العالَم.'
+                },
+                {
+                    id: 6,
+                    short: 'صَوتُكِ نَغَمُ القَلب',
+                    title: 'هَمسُكِ يُحيي الفؤاد',
+                    verse: 'صَوتُكِ يا ريم يُشبهُ المَطرَ الأوّل بعد صيفٍ طويل؛ يُحيي ما ذَبُل في الرّوح بنبرةٍ واحدةٍ دافئة.'
+                },
+                {
+                    id: 7,
+                    short: 'أغارُ عليكِ من المَطر',
+                    title: 'غَيرةُ عاشقٍ مُتَيَّم',
+                    verse: 'أغارُ عليكِ يا ريم من نسيمٍ يلامسُ شَعركِ، ومن قطرةِ مطرٍ تسبقُني إلى خدّكِ فتُبصِرُ جَمالكِ قَبلي.'
+                },
+                {
+                    id: 8,
+                    short: 'أنتِ فاتِنةُ العُمر',
+                    title: 'سَيّدةُ الجَمالِ والرِّقّة',
+                    verse: 'يا فاتنةَ أيّامي يا ريم.. ما خُلِقَ الجَمالُ إلّا ليَقتبسَ من حضوركِ، وما خُلِقَ قلبي إلّا ليَهواكِ.'
+                },
+                {
+                    id: 9,
+                    short: 'خَدّاكِ وردٌ ونَدى',
+                    title: 'رِقّةٌ تُخجلُ الورد',
+                    verse: 'مَن يراكِ يا ريم يُدركُ أنّ الوَردَ يَتعلّمُ الرِّقّة من مَلامحكِ، وأنّ النّدى لا يَليقُ إلّا بحضوركِ البهيّ.'
+                },
+                {
+                    id: 10,
+                    short: 'كُلُّ قَطرةٍ تُناديكِ',
+                    title: 'السّماءُ تهمسُ باسمكِ',
+                    verse: 'حتّى المَطرُ الليلةَ يهمسُ باسمكِ يا ريم، ويحسدُني لأنّني أحملُ حُبّكِ في قلبي وأكتُبُ لكِ وحدَكِ.'
+                },
+                {
+                    id: 11,
+                    short: 'أنتِ دَعوتي الأجمل',
+                    title: 'مَعكِ يَطولُ العُمر',
+                    verse: 'وجودكِ إلى جانبي يا ريم هوَ النّعمةُ التي أشكُرُ اللهَ عليها في كلّ نبضةٍ وفي كلّ صَلاة، فأنتِ عُمري وحَياتي.'
+                },
+                {
+                    id: 12,
+                    short: 'حُسنُكِ يَسرقُ اللّيل',
+                    title: 'قَمرٌ يمشي على الأرض',
+                    verse: 'لَو سَألوني عن أجملِ ما في هذا اللّيل، لأشرتُ إلى عينيكِ يا ريم وقلتُ: هذا هو القَمرُ الذي لا يَغيبُ عن سَمائي.'
+                },
+                {
+                    id: 13,
+                    short: 'مَلامحكِ سَلامٌ وطَمأنينة',
+                    title: 'وجهُكِ مَلاذُ الرّوح',
+                    verse: 'يكفي أن أنظرَ إليكِ يا ريم لتهربَ كلُّ الهُموم، كأنّ ملامحكِ خُلِقت لتكونَ مَلاذي الوحيدَ من ضجيجِ الدّنيا.'
+                },
+                {
+                    id: 14,
+                    short: 'شَوقي إليكِ لا يَنام',
+                    title: 'حَنينٌ في كلّ ثانية',
+                    verse: 'أشتاقُ لكِ يا ريم حتّى وأنتِ أمامي، وكأنّ قلبي لا يَشبعُ من قربكِ ولا يكتفي من التّغزّلِ بكِ.'
+                },
+                {
+                    id: 15,
+                    short: 'خَطوتُكِ تُزهرُ الطّريق',
+                    title: 'عِطرُ حضوركِ الباقي',
+                    verse: 'في كلّ مكانٍ تَمرّين به يا ريم، تتركين خلفكِ أثراً من الوَرد والضوء لا يَمحوهُ المَطرُ ولا الزّمن.'
+                },
+                {
+                    id: 16,
+                    short: 'قَلبي خُلِقَ لِيهواكِ',
+                    title: 'نَبضٌ مَرهونٌ باسمكِ',
+                    verse: 'لو تَكلّمَ قلبي لقالَ لكِ إنّ كلَّ نبضةٍ فيهِ تَلفظُ «ريم»، وإنّ الحياةَ لم تبدأ حقّاً إلّا يومَ أَحببتُكِ.'
+                },
+                {
+                    id: 17,
+                    short: 'أجملُ قَدَرٍ في حَياتي',
+                    title: 'صُدفةٌ بِعُمرٍ كامل',
+                    verse: 'لستِ مجرّدَ حَبيبةٍ يا ريم؛ أنتِ أجملُ قَدَرٍ كَتبه اللهُ لي، وأعظمُ حِكايةٍ أرويها للّيل والنّجوم.'
+                },
+                {
+                    id: 18,
+                    short: 'قَيسُكِ يَهواكِ أبداً',
+                    title: 'عَهدُ قيس الجازي لِريم',
+                    verse: 'سأبقى أكتُبُ لكِ الغَزَلَ ما دامَ في السّماءِ غَيمٌ وفي صدري نَفس.. كلُّ ليلةٍ وكلُّ مَطرٍ وأنتِ حَبيبةُ قيس الجازي.'
+                }
+            ];
+
+            /* -----------------------------------------------------------------
+               ٢. نظام الإشعارات اللطيفة (بدلاً من alert)
+               ----------------------------------------------------------------- */
+            let toastTimer = null;
+            function showToast(text) {
+                const box = document.getElementById('toast-box');
+                const msg = document.getElementById('toast-msg');
+                msg.textContent = '✦ ' + text;
+                box.classList.remove('opacity-0', '-translate-y-2');
+                box.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    box.classList.add('opacity-0', '-translate-y-2');
+                    box.classList.remove('opacity-100', 'translate-y-0');
+                }, 2900);
+            }
+
+            /* -----------------------------------------------------------------
+               ٣. محرّك الصوت الحي: مطر خلف الزجاج ← مطر مفتوح + موسيقى هادئة
+               ----------------------------------------------------------------- */
+            class RainRomanceAudio {
+                constructor() {
+                    this.ready = false;
+                    this.muted = false;
+                    this.rainGain = null;
+                    this.rainFilter = null;
+                    this.harp = null;
+                    this.pad = null;
+                    this.musicLoop = null;
+                    this.chordIdx = 0;
+                }
+
+                async init() {
+                    if (this.ready || typeof Tone === 'undefined') return;
+                    try {
+                        await Tone.start();
+
+                        // صدى خفيف وسريع (FeedbackDelay بدلاً من Reverb الثقيل لتسريع التشغيل وتخفيف المعالج)
+                        const delay = new Tone.FeedbackDelay({ delayTime: '4n.', feedback: 0.28, wet: 0.26 }).toDestination();
+
+                        // صوت مطر ناعم يتغيّر واقعيّاً عند فتح الشُّبّاك
+                        this.rainFilter = new Tone.Filter(460, 'lowpass').toDestination();
+                        this.rainGain = new Tone.Gain(0.045).connect(this.rainFilter);
+                        const rainNoise = new Tone.Noise('pink').connect(this.rainGain);
+                        rainNoise.start();
+
+                        // بيانو/باد ليلي ناعم جداً يعزف بهدوء في الخلفية
+                        this.pad = new Tone.PolySynth(Tone.Synth, {
+                            maxPolyphony: 4,
+                            oscillator: { type: 'sine' },
+                            envelope: { attack: 1.0, decay: 1.0, sustain: 0.3, release: 2.6 }
+                        }).connect(delay);
+                        this.pad.volume.value = -19;
+
+                        // قيثارة ذهبية ناعمة عند لمس قطرات الغَزَل وفتح الشُّبّاك
+                        this.harp = new Tone.PolySynth(Tone.Synth, {
+                            maxPolyphony: 6,
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.015, decay: 0.35, sustain: 0.04, release: 1.6 }
+                        }).connect(delay);
+                        this.harp.volume.value = -13;
+
+                        // مقطوعة ليلية هادئة مستمرة
+                        const chords = [
+                            ['D3', 'A3', 'F4', 'A4'],
+                            ['Bb2', 'F3', 'D4', 'G4'],
+                            ['G2', 'D3', 'Bb3', 'F4'],
+                            ['A2', 'E3', 'C#4', 'E4']
+                        ];
+
+                        Tone.Transport.bpm.value = 54;
+                        this.musicLoop = new Tone.Loop((time) => {
+                            if (this.muted) return;
+                            const chord = chords[this.chordIdx % chords.length];
+                            this.pad.triggerAttackRelease(chord, '1m', time, 0.35);
+                            this.chordIdx++;
+                        }, '1m').start(0);
+
+                        Tone.Transport.start();
+                        this.ready = true;
+                    } catch (err) {
+                        console.warn('Audio init skipped:', err);
+                    }
+                }
+
+                // تغيير صوت المطر بين كونه خلف الزجاج أو مفتوحاً في الليل
+                setWindowRainMode(isOpen) {
+                    if (!this.ready || this.muted) return;
+                    try {
+                        if (isOpen) {
+                            this.rainFilter.frequency.rampTo(1550, 1.3);
+                            this.rainGain.gain.rampTo(0.08, 1.3);
+                        } else {
+                            this.rainFilter.frequency.rampTo(460, 1.0);
+                            this.rainGain.gain.rampTo(0.045, 1.0);
+                        }
+                    } catch (e) {}
+                }
+
+                // رنّة سحرية لحظة انفتاح الشُّبّاك
+                playWindowOpenBloom() {
+                    if (!this.ready || this.muted || !this.harp) return;
+                    try {
+                        const now = Tone.now();
+                        const notes = ['D4', 'F4', 'A4', 'C5', 'E5', 'G5'];
+                        notes.forEach((n, i) => {
+                            this.harp.triggerAttackRelease(n, '2n', now + i * 0.1, 0.45);
+                        });
+                    } catch (e) {}
+                }
+
+                // رنّة ناعمة عند لمس أي قطرة غَزَل
+                playDropChime(seed = 0) {
+                    if (!this.ready || this.muted || !this.harp) return;
+                    try {
+                        const scale = ['D5', 'F5', 'G5', 'A5', 'C6', 'D6', 'E6'];
+                        const n1 = scale[seed % scale.length];
+                        const n2 = scale[(seed + 2) % scale.length];
+                        const now = Tone.now();
+                        this.harp.triggerAttackRelease(n1, '4n', now, 0.55);
+                        this.harp.triggerAttackRelease(n2, '2n', now + 0.08, 0.35);
+                    } catch (e) {}
+                }
+
+                toggleMute() {
+                    this.muted = !this.muted;
+                    if (this.ready && this.rainGain) {
+                        this.rainGain.gain.rampTo(this.muted ? 0 : 0.06, 0.4);
+                    }
+                    const dot = document.getElementById('audio-dot');
+                    const txt = document.getElementById('audio-text');
+                    if (this.muted) {
+                        dot.className = 'w-2 h-2 rounded-full bg-ivory/35';
+                        txt.textContent = 'الصوت مكتوم';
+                    } else {
+                        dot.className = 'w-2 h-2 rounded-full bg-goldLeaf';
+                        txt.textContent = 'صوتُ المَطر يعمل';
+                    }
+                }
+            }
+
+            const audio = new RainRomanceAudio();
+
+            /* -----------------------------------------------------------------
+               ٤. تهيئة المشهد، كانفاس الضّباب، وكانفاس المَطر
+               ----------------------------------------------------------------- */
+            const sceneEl = document.getElementById('window-scene');
+            const fogCanvas = document.getElementById('fog-canvas');
+            const fogCtx = fogCanvas.getContext('2d');
+            const rainCanvas = document.getElementById('rain-canvas');
+            const rainCtx = rainCanvas.getContext('2d');
+            const dropsLayer = document.getElementById('ghazal-drops-layer');
+
+            let W = 0;
+            let H = 0;
+            let windowOpened = false;
+            let currentFogPoemIdx = 0;
+
+            let glassDewDrops = [];
+            let nightRainStreaks = [];
+            let ripples = [];
+            let fallingDrops = [];
+            let caughtVerses = [];
+            let spawnInterval = null;
+            let autoOpenTimer = null;
+            let nextVerseCursor = 0;
+
+            // شبكة خفيفة لتتبّع مساحة الضّباب الممسوح دون إجهاد المتصفح
+            const GRID_COLS = 14;
+            const GRID_ROWS = 18;
+            let wipedCells = new Set();
+
+            function resetWipeProgress() {
+                wipedCells.clear();
+                updateProgressUI(0);
+            }
+
+            function updateProgressUI(pct) {
+                const bar = document.getElementById('fog-progress-bar');
+                const txt = document.getElementById('fog-progress-text');
+                if (bar) bar.style.width = `${Math.min(100, pct)}%`;
+
+                if (!txt) return;
+                if (pct === 0) {
+                    txt.textContent = '✦ امسحي الضّباب بإصبعكِ ليظهرَ الغَزَل ويُفتح الشُّبّاك';
+                } else if (pct < 45) {
+                    txt.textContent = '✦ استمرّي بالمسح.. الكلماتُ تَظهرُ خلفَ الزّجاج';
+                } else if (pct < 100) {
+                    txt.textContent = '✦ اقتربَ انفتاحُ الشُّبّاكِ للمَطر..';
+                } else {
+                    txt.textContent = '✦ يُفتَحُ الشُّبّاكُ الآن لِمَطرِ الغَزَل...';
+                }
+            }
+
+            function trackWipeCoverage(x, y, radius) {
+                if (windowOpened) return;
+                const c0 = Math.max(0, Math.floor((x - radius) / (W / GRID_COLS)));
+                const c1 = Math.min(GRID_COLS - 1, Math.floor((x + radius) / (W / GRID_COLS)));
+                const r0 = Math.max(0, Math.floor((y - radius) / (H / GRID_ROWS)));
+                const r1 = Math.min(GRID_ROWS - 1, Math.floor((y + radius) / (H / GRID_ROWS)));
+
+                for (let r = r0; r <= r1; r++) {
+                    for (let c = c0; c <= c1; c++) {
+                        wipedCells.add(r * GRID_COLS + c);
+                    }
+                }
+
+                // نسبة المسح المطلوبة لفتح الشباك تلقائياً (~30% من مساحة الشاشة)
+                const targetCells = Math.floor(GRID_COLS * GRID_ROWS * 0.30);
+                const pct = Math.min(100, Math.round((wipedCells.size / targetCells) * 100));
+                updateProgressUI(pct);
+
+                if (pct >= 100 && !autoOpenTimer) {
+                    autoOpenTimer = setTimeout(() => {
+                        openWindowToRain();
+                    }, 520);
+                }
+            }
+
+            function resizeAll() {
+                const rect = sceneEl.getBoundingClientRect();
+                W = rect.width || window.innerWidth;
+                H = rect.height || window.innerHeight;
+
+                // استخدام دقّة 1 لكانفاس الضّباب يجعل المسح أسرع بـ 4 أضعاف دون أي فرق بصري
+                fogCanvas.width = Math.floor(W);
+                fogCanvas.height = Math.floor(H);
+                fogCtx.setTransform(1, 0, 0, 1, 0, 0);
+
+                // دقّة متوازنة لكانفاس المَطر تحافظ على النعومة والخفّة
+                const rainDpr = Math.min(window.devicePixelRatio || 1, 1.25);
+                rainCanvas.width = Math.floor(W * rainDpr);
+                rainCanvas.height = Math.floor(H * rainDpr);
+                rainCtx.setTransform(rainDpr, 0, 0, rainDpr, 0, 0);
+
+                if (!windowOpened) {
+                    drawFreshMist();
+                }
+                initGlassDewDrops();
+                initNightRainStreaks();
+            }
+
+            // رسم طبقة الضّباب والبخار الواقعية فوق الزجاج بخفّة عالية
+            function drawFreshMist() {
+                fogCtx.globalCompositeOperation = 'source-over';
+                fogCtx.clearRect(0, 0, W, H);
+
+                const grad = fogCtx.createRadialGradient(W * 0.5, H * 0.5, 25, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+                grad.addColorStop(0, 'rgba(17, 23, 36, 0.94)');
+                grad.addColorStop(0.55, 'rgba(11, 16, 27, 0.96)');
+                grad.addColorStop(1, 'rgba(6, 9, 18, 0.985)');
+                fogCtx.fillStyle = grad;
+                fogCtx.fillRect(0, 0, W, H);
+
+                // غيوم بخار ناعمة وخفيفة العدد لتكوين فوري
+                for (let i = 0; i < 16; i++) {
+                    const cx = Math.random() * W;
+                    const cy = Math.random() * H;
+                    const r = 75 + Math.random() * 140;
+                    const g = fogCtx.createRadialGradient(cx, cy, 0, cx, cy, r);
+                    g.addColorStop(0, 'rgba(220, 232, 248, 0.065)');
+                    g.addColorStop(1, 'rgba(220, 232, 248, 0)');
+                    fogCtx.fillStyle = g;
+                    fogCtx.beginPath();
+                    fogCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                    fogCtx.fill();
+                }
+
+                resetWipeProgress();
+            }
+
+            let isWiping = false;
+            let lastPt = null;
+
+            // مسح البخار بنعومة وخفّة تحت الإصبع
+            function wipeFog(x, y, radius = 52) {
+                if (windowOpened) return;
+                fogCtx.save();
+                fogCtx.globalCompositeOperation = 'destination-out';
+
+                const steps = lastPt ? Math.max(1, Math.ceil(Math.hypot(x - lastPt.x, y - lastPt.y) / 14)) : 1;
+                for (let i = 0; i <= steps; i++) {
+                    const px = lastPt ? lastPt.x + (x - lastPt.x) * (i / steps) : x;
+                    const py = lastPt ? lastPt.y + (y - lastPt.y) * (i / steps) : y;
+
+                    const g = fogCtx.createRadialGradient(px, py, radius * 0.28, px, py, radius);
+                    g.addColorStop(0, 'rgba(0,0,0,0.92)');
+                    g.addColorStop(0.65, 'rgba(0,0,0,0.42)');
+                    g.addColorStop(1, 'rgba(0,0,0,0)');
+                    fogCtx.fillStyle = g;
+                    fogCtx.beginPath();
+                    fogCtx.arc(px, py, radius, 0, Math.PI * 2);
+                    fogCtx.fill();
+                }
+                fogCtx.restore();
+                lastPt = { x, y };
+
+                trackWipeCoverage(x, y, radius);
+            }
+
+            // أحداث اللمس والفأرة لمسح الضّباب
+            fogCanvas.addEventListener('pointerdown', (e) => {
+                if (windowOpened) return;
+                isWiping = true;
+                lastPt = null;
+                const rect = fogCanvas.getBoundingClientRect();
+                wipeFog(e.clientX - rect.left, e.clientY - rect.top);
+            });
+            fogCanvas.addEventListener('pointermove', (e) => {
+                if (!isWiping || windowOpened) return;
+                const rect = fogCanvas.getBoundingClientRect();
+                wipeFog(e.clientX - rect.left, e.clientY - rect.top);
+            });
+            window.addEventListener('pointerup', () => {
+                isWiping = false;
+                lastPt = null;
+            });
+
+            /* -----------------------------------------------------------------
+               ٥. فتح وإغلاق الشُّبّاك + هطول قطرات الغَزَل التفاعلية
+               ----------------------------------------------------------------- */
+            function openWindowToRain() {
+                if (windowOpened) return;
+                windowOpened = true;
+                isWiping = false;
+                if (autoOpenTimer) {
+                    clearTimeout(autoOpenTimer);
+                    autoOpenTimer = null;
+                }
+
+                // المرحلة الأولى: تحريك المقابض النحاسية وتلاشي الضّباب
+                sceneEl.classList.add('is-unlatching');
+                fogCanvas.classList.add('opacity-0', 'pointer-events-none');
+                document.getElementById('fog-ghazal-reveal').classList.add('opacity-0', 'scale-95');
+                document.getElementById('fog-progress-pill').classList.add('opacity-0');
+                audio.playDropChime(5);
+
+                // المرحلة الثانية: انفتاح الضِّلفتين ثلاثياً مع نسمة الضوء القمري وصوت المَطر
+                setTimeout(() => {
+                    if (!windowOpened) return;
+                    sceneEl.classList.add('is-window-open');
+
+                    const breezeEl = document.getElementById('window-breeze');
+                    breezeEl.classList.remove('breeze-active');
+                    void breezeEl.offsetWidth;
+                    breezeEl.classList.add('breeze-active');
+
+                    // إظهار السماء والهلال والنجوم بوضوح كامل
+                    const celestials = document.getElementById('sky-celestials');
+                    celestials.classList.remove('opacity-20');
+                    celestials.classList.add('opacity-100');
+
+                    // إظهار لوحة غَزَل المَطر
+                    const versePanel = document.getElementById('rain-verse-panel');
+                    versePanel.classList.remove('opacity-0', '-translate-y-3', 'scale-95');
+                    versePanel.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+
+                    // تبديل أزرار الشريط السفلي لوضع المَطر
+                    document.getElementById('refog-btn').classList.add('hidden');
+                    document.getElementById('next-fog-poem-btn').classList.add('hidden');
+                    document.getElementById('rain-burst-btn').classList.remove('hidden');
+                    document.getElementById('open-diary-btn').classList.remove('hidden');
+                    document.getElementById('window-toggle-btn').textContent = '☁ أغلِقي الشُّبّاك';
+
+                    dropsLayer.classList.remove('pointer-events-none');
+                    audio.setWindowRainMode(true);
+                    audio.playWindowOpenBloom();
+                    showToast('انفتحَ الشُّبّاك.. المسي قطراتِ المَطر لتقرئي الغَزَل');
+
+                    startGhazalRain();
+                }, 260);
+            }
+
+            function closeWindowToFog() {
+                windowOpened = false;
+                stopGhazalRain();
+
+                sceneEl.classList.remove('is-window-open');
+                setTimeout(() => {
+                    if (!windowOpened) sceneEl.classList.remove('is-unlatching');
+                }, 1100);
+
+                document.getElementById('window-breeze').classList.remove('breeze-active');
+                fogCanvas.classList.remove('opacity-0', 'pointer-events-none');
+                document.getElementById('fog-ghazal-reveal').classList.remove('opacity-0', 'scale-95');
+                document.getElementById('fog-progress-pill').classList.remove('opacity-0');
+
+                const celestials = document.getElementById('sky-celestials');
+                celestials.classList.add('opacity-20');
+                celestials.classList.remove('opacity-100');
+
+                const versePanel = document.getElementById('rain-verse-panel');
+                versePanel.classList.add('opacity-0', '-translate-y-3', 'scale-95');
+                versePanel.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
+
+                document.getElementById('refog-btn').classList.remove('hidden');
+                document.getElementById('next-fog-poem-btn').classList.remove('hidden');
+                document.getElementById('rain-burst-btn').classList.add('hidden');
+                document.getElementById('open-diary-btn').classList.add('hidden');
+                document.getElementById('window-toggle-btn').textContent = '✦ افتحي الشُّبّاك للمَطر';
+
+                dropsLayer.classList.add('pointer-events-none');
+                audio.setWindowRainMode(false);
+                drawFreshMist();
+            }
+
+            // توليد قطرة مطر تفاعلية خفيفة بشكل دمعة مضيئة تحمل سطر غزل
+            function spawnGhazalDrop(customY = null) {
+                if (!windowOpened || fallingDrops.length >= 7) return;
+
+                const item = RAIN_GHAZAL_VERSES[nextVerseCursor % RAIN_GHAZAL_VERSES.length];
+                nextVerseCursor++;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'ghazal-drop pointer-events-auto absolute top-0 left-0 flex items-center gap-2 px-3.5 py-2 rounded-full border border-goldLeaf/45 text-goldGlow cursor-pointer select-none whitespace-nowrap';
+                btn.innerHTML = `
+                    <svg viewBox="0 0 20 26" class="w-3.5 h-4 text-goldGlow shrink-0">
+                        <path fill="currentColor" d="M10 1C10 1 2 11.4 2 16.6C2 21.3 5.6 25 10 25C14.4 25 18 21.3 18 16.6C18 11.4 10 1 10 1Z"/>
+                        <circle cx="7.2" cy="15.8" r="1.7" fill="#060912" opacity="0.26"/>
+                    </svg>
+                    <span class="font-serifAr text-xs sm:text-sm tracking-wide">${item.short}</span>
+                `;
+
+                const margin = Math.min(115, W * 0.22);
+                const startX = margin + Math.random() * Math.max(40, W - margin * 2);
+                const startY = customY !== null ? customY : -45;
+
+                const dropObj = {
+                    el: btn,
+                    x: startX,
+                    y: startY,
+                    vy: (W < 640 ? 0.85 : 1.0) + Math.random() * 0.45,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    item,
+                    popped: false
+                };
+
+                btn.style.transform = `translate3d(${dropObj.x}px, ${dropObj.y}px, 0) translateX(-50%)`;
+
+                const onCatch = (e) => {
+                    e.stopPropagation();
+                    catchGhazalDrop(dropObj);
+                };
+                btn.addEventListener('pointerdown', onCatch);
+                btn.addEventListener('click', onCatch);
+
+                dropsLayer.appendChild(btn);
+                fallingDrops.push(dropObj);
+            }
+
+            // التقاط القطرة عند لمسها وعرض قصيدتها الغزلية كاملة
+            function catchGhazalDrop(dropObj) {
+                if (dropObj.popped) return;
+                dropObj.popped = true;
+
+                // موجة ضوء ذهبية مكان لمس القطرة
+                ripples.push({
+                    x: dropObj.x,
+                    y: dropObj.y + 16,
+                    r: 8,
+                    maxR: 95,
+                    alpha: 0.95
+                });
+
+                audio.playDropChime(dropObj.item.id);
+
+                // حفظ القطرة في مُفكّرة ريم إن لم تكن محفوظة بعد
+                if (!caughtVerses.some(v => v.id === dropObj.item.id)) {
+                    caughtVerses.unshift(dropObj.item);
+                    updateDiaryUI();
+                }
+
+                // تحديث بطاقة القصيدة في أعلى الشُّبّاك بنعومة
+                const titleEl = document.getElementById('rain-verse-title');
+                const bodyEl = document.getElementById('rain-verse-body');
+                titleEl.style.opacity = '0';
+                bodyEl.style.opacity = '0';
+
+                setTimeout(() => {
+                    titleEl.textContent = dropObj.item.title;
+                    bodyEl.textContent = dropObj.item.verse;
+                    titleEl.style.opacity = '1';
+                    bodyEl.style.opacity = '1';
+                }, 180);
+
+                // إزالة القطرة بتأثير تفتّح خفيف
+                dropObj.el.style.transition = 'transform 0.3s ease-out, opacity 0.3s ease-out';
+                dropObj.el.style.transform = `translate3d(${dropObj.x}px, ${dropObj.y}px, 0) translateX(-50%) scale(1.35)`;
+                dropObj.el.style.opacity = '0';
+
+                setTimeout(() => {
+                    if (dropObj.el.parentNode) dropObj.el.parentNode.removeChild(dropObj.el);
+                    fallingDrops = fallingDrops.filter(d => d !== dropObj);
+                }, 310);
+            }
+
+            function startGhazalRain() {
+                stopGhazalRain();
+                // إنزال 3 قطرات فورية عند فتح الشُّبّاك
+                spawnGhazalDrop(H * 0.36);
+                setTimeout(() => spawnGhazalDrop(H * 0.24), 350);
+                setTimeout(() => spawnGhazalDrop(H * 0.14), 700);
+
+                spawnInterval = setInterval(() => {
+                    if (windowOpened) spawnGhazalDrop();
+                }, 2000);
+            }
+
+            function stopGhazalRain() {
+                if (spawnInterval) {
+                    clearInterval(spawnInterval);
+                    spawnInterval = null;
+                }
+                fallingDrops.forEach(d => {
+                    if (d.el && d.el.parentNode) d.el.parentNode.removeChild(d.el);
+                });
+                fallingDrops = [];
+            }
+
+            function toArabicDigits(num) {
+                return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+            }
+
+            function updateDiaryUI() {
+                const count = caughtVerses.length;
+                document.getElementById('diary-count-label').textContent = toArabicDigits(count);
+                document.getElementById('caught-badge-text').textContent =
+                    count > 0 ? `التقطتِ ${toArabicDigits(count)} من ${toArabicDigits(RAIN_GHAZAL_VERSES.length)} قطرة غَزَل` : 'المسي القطرات النازلة';
+            }
+
+            /* -----------------------------------------------------------------
+               ٦. حلقة الرسوم الخفيفة للمَطر وقطرات الندى وموجات الضوء
+               ----------------------------------------------------------------- */
+            function initGlassDewDrops() {
+                const count = Math.min(16, Math.max(8, Math.floor(W / 65)));
+                glassDewDrops = Array.from({ length: count }, () => ({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    r: 1.8 + Math.random() * 2.2,
+                    vy: 0.45 + Math.random() * 0.9,
+                    phase: Math.random() * Math.PI * 2,
+                    pause: Math.random() * 90
+                }));
+            }
+
+            function initNightRainStreaks() {
+                const count = Math.min(48, Math.max(26, Math.floor(W / 20)));
+                nightRainStreaks = Array.from({ length: count }, () => ({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    len: 14 + Math.random() * 22,
+                    vy: 5.5 + Math.random() * 4.2,
+                    vx: -0.9 - Math.random() * 0.6,
+                    alpha: 0.14 + Math.random() * 0.25
+                }));
+            }
+
+            function animateRainScene() {
+                rainCtx.clearRect(0, 0, W, H);
+
+                if (!windowOpened) {
+                    // وضع الشُّبّاك المغلق بالضّباب (رسم مباشر وخفيف دون إجهاد كانفاس الضّباب)
+                    glassDewDrops.forEach((d) => {
+                        if (d.pause > 0) {
+                            d.pause--;
+                        } else {
+                            d.y += d.vy;
+                            d.x += Math.sin(d.y * 0.03 + d.phase) * 0.22;
+                            if (Math.random() < 0.008) d.pause = 28 + Math.random() * 68;
+                        }
+
+                        if (d.y > H + 15) {
+                            d.y = -12;
+                            d.x = Math.random() * W;
+                        }
+
+                        // أثر ندى رقيق خلف القطرة
+                        rainCtx.strokeStyle = 'rgba(248, 231, 192, 0.10)';
+                        rainCtx.lineWidth = d.r * 0.7;
+                        rainCtx.beginPath();
+                        rainCtx.moveTo(d.x, d.y - d.r * 6);
+                        rainCtx.lineTo(d.x, d.y);
+                        rainCtx.stroke();
+
+                        rainCtx.fillStyle = 'rgba(248, 231, 192, 0.28)';
+                        rainCtx.beginPath();
+                        rainCtx.ellipse(d.x, d.y, d.r * 0.85, d.r * 1.25, 0, 0, Math.PI * 2);
+                        rainCtx.fill();
+
+                        rainCtx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+                        rainCtx.beginPath();
+                        rainCtx.arc(d.x - d.r * 0.25, d.y - d.r * 0.35, d.r * 0.28, 0, Math.PI * 2);
+                        rainCtx.fill();
+                    });
+                } else {
+                    // وضع الشُّبّاك المفتوح: خيوط المَطر الليلية المنهمرة
+                    rainCtx.lineCap = 'round';
+                    nightRainStreaks.forEach((s) => {
+                        s.x += s.vx;
+                        s.y += s.vy;
+                        if (s.y > H + 30) {
+                            s.y = -25;
+                            s.x = Math.random() * (W + 40);
+                        }
+                        if (s.x < -20) s.x = W + 10;
+
+                        rainCtx.strokeStyle = `rgba(215, 230, 250, ${s.alpha})`;
+                        rainCtx.lineWidth = 1;
+                        rainCtx.beginPath();
+                        rainCtx.moveTo(s.x, s.y);
+                        rainCtx.lineTo(s.x + s.vx * 2.2, s.y + s.len);
+                        rainCtx.stroke();
+                    });
+
+                    // تحريك قطرات الغَزَل التفاعلية بانسيابية
+                    for (let i = fallingDrops.length - 1; i >= 0; i--) {
+                        const d = fallingDrops[i];
+                        if (d.popped) continue;
+                        d.y += d.vy;
+                        const swayX = d.x + Math.sin(d.y * 0.015 + d.swayPhase) * 12;
+                        d.el.style.transform = `translate3d(${swayX}px, ${d.y}px, 0) translateX(-50%)`;
+
+                        if (d.y > H - 65) {
+                            if (d.el.parentNode) d.el.parentNode.removeChild(d.el);
+                            fallingDrops.splice(i, 1);
+                        }
+                    }
+                }
+
+                // رسم موجات الضوء الذهبية عند لمس القطرات
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.r += 2.6;
+                    rp.alpha *= 0.93;
+
+                    rainCtx.strokeStyle = `rgba(248, 231, 192, ${rp.alpha})`;
+                    rainCtx.lineWidth = 1.6;
+                    rainCtx.beginPath();
+                    rainCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+                    rainCtx.stroke();
+
+                    if (rp.alpha < 0.03 || rp.r >= rp.maxR) {
+                        ripples.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animateRainScene);
+            }
+
+            /* -----------------------------------------------------------------
+               ٧. ربط الأزرار والنوافذ التفاعلية
+               ----------------------------------------------------------------- */
+            // زر الدخول من شاشة الإهداء
+            document.getElementById('enter-btn').addEventListener('click', async () => {
+                await audio.init();
+                audio.playDropChime(2);
+
+                const veil = document.getElementById('intro-veil');
+                veil.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                setTimeout(() => { veil.style.display = 'none'; }, 950);
+
+                document.getElementById('top-bar').classList.remove('opacity-0');
+                document.getElementById('fog-progress-pill').classList.remove('opacity-0');
+                document.getElementById('bottom-controls').classList.remove('opacity-0');
+            });
+
+            // كتم أو تشغيل الصوت
+            document.getElementById('audio-toggle-btn').addEventListener('click', () => {
+                audio.toggleMute();
+            });
+
+            // زر نفخة ضباب جديدة
+            document.getElementById('refog-btn').addEventListener('click', () => {
+                if (autoOpenTimer) {
+                    clearTimeout(autoOpenTimer);
+                    autoOpenTimer = null;
+                }
+                drawFreshMist();
+                audio.playDropChime(0);
+                showToast('تكاثفَ الضّبابُ على الزّجاج من جَديد');
+            });
+
+            // زر تبديل نص الغزل المكتوب خلف الضباب
+            document.getElementById('next-fog-poem-btn').addEventListener('click', () => {
+                currentFogPoemIdx = (currentFogPoemIdx + 1) % FOG_POEMS.length;
+                const p = FOG_POEMS[currentFogPoemIdx];
+                document.getElementById('fog-poem-badge').textContent = p.badge;
+                document.getElementById('fog-poem-title').textContent = p.title;
+                document.getElementById('fog-poem-body').textContent = p.body;
+                document.getElementById('fog-poem-counter').textContent = `${toArabicDigits(currentFogPoemIdx + 1)}/٣`;
+                audio.playDropChime(currentFogPoemIdx + 1);
+            });
+
+            // زر فتح / إغلاق الشُّبّاك
+            document.getElementById('window-toggle-btn').addEventListener('click', () => {
+                if (windowOpened) {
+                    closeWindowToFog();
+                } else {
+                    openWindowToRain();
+                }
+            });
+
+            // زر زَخّة غَزَل (إنزال قطرات إضافية فوراً)
+            document.getElementById('rain-burst-btn').addEventListener('click', () => {
+                if (!windowOpened) return;
+                audio.playDropChime(4);
+                spawnGhazalDrop(H * 0.28);
+                setTimeout(() => spawnGhazalDrop(H * 0.16), 250);
+                setTimeout(() => spawnGhazalDrop(H * 0.08), 500);
+                showToast('زَخّةُ غَزَلٍ جَديدة لِـ ريم');
+            });
+
+            // فتح وإغلاق مُفكّرة القطرات الملتقطة
+            const diaryModal = document.getElementById('diary-modal');
+            const diarySheet = document.getElementById('diary-sheet');
+
+            document.getElementById('open-diary-btn').addEventListener('click', () => {
+                const listEl = document.getElementById('diary-list');
+                if (caughtVerses.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="text-center py-10 px-4">
+                            <p class="font-serifAr text-lg text-ivory/70 mb-2">لم تلتقطي أيَّ قطرةٍ بَعد يا ريم..</p>
+                            <p class="text-xs text-goldLeaf/80">المسي قطراتِ المَطر المتساقطة لتُحفَظَ قصائدُها هنا.</p>
+                        </div>
+                    `;
+                } else {
+                    listEl.innerHTML = caughtVerses.map((v, idx) => `
+                        <div class="rounded-2xl bg-nightDeep/75 border border-goldLeaf/25 p-4 sm:p-5">
+                            <div class="flex items-center justify-between text-[11px] text-goldLeaf/80 mb-1.5">
+                                <span>💧 قَطرة رقم ${toArabicDigits(caughtVerses.length - idx)}</span>
+                                <span>✦</span>
+                            </div>
+                            <h4 class="font-calligraphy text-2xl text-goldGlow mb-2">${v.title}</h4>
+                            <p class="font-serifAr text-base sm:text-lg text-ivory/90 leading-relaxed">${v.verse}</p>
+                        </div>
+                    `).join('');
+                }
+
+                diaryModal.classList.remove('hidden');
+                diaryModal.classList.add('flex');
+                requestAnimationFrame(() => {
+                    diarySheet.classList.remove('scale-95', 'opacity-0');
+                    diarySheet.classList.add('scale-100', 'opacity-100');
+                });
+            });
+
+            function closeDiaryModal() {
+                diarySheet.classList.add('scale-95', 'opacity-0');
+                diarySheet.classList.remove('scale-100', 'opacity-100');
+                setTimeout(() => {
+                    diaryModal.classList.add('hidden');
+                    diaryModal.classList.remove('flex');
+                }, 260);
+            }
+
+            document.getElementById('close-diary-btn').addEventListener('click', closeDiaryModal);
+            diaryModal.addEventListener('click', (e) => {
+                if (e.target === diaryModal) closeDiaryModal();
+            });
+
+            /* -----------------------------------------------------------------
+               ٨. التشغيل عند اكتمال تحميل الصفحة
+               ----------------------------------------------------------------- */
+            window.addEventListener('resize', resizeAll);
+
+            window.onload = function () {
+                resizeAll();
+                animateRainScene();
+            };
+        })();
+    </script>
+</body>
+</html>
